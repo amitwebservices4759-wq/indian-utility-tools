@@ -95,9 +95,12 @@
     ];
 @endphp
 
-{{-- CATEGORY HERO --}}
+
+{{-- CALCULATORS CATEGORY HERO --}}
 <section class="category-page-hero">
-    <div class="container">
+
+    <div class="container category-banner-content">
+
         <div class="category-breadcrumb">
             <a href="{{ url('/') }}">Home</a>
             <span>›</span>
@@ -106,30 +109,36 @@
             <span>Calculators</span>
         </div>
 
-        <div class="category-hero-content">
-            <div>
-                <span class="category-hero-label">FREE ONLINE CALCULATORS</span>
-                <h1>Online Calculators</h1>
-                <p>
-                    Calculate, plan and make informed decisions with our
-                    collection of easy-to-use online calculators.
-                </p>
+        <div class="category-banner-text">
+
+            <span class="category-hero-label">
+                FREE ONLINE CALCULATORS
+            </span>
+
+            <h1>Online Calculators</h1>
+
+            <p>
+                Calculate, plan and make informed decisions with our
+                collection of easy-to-use online calculators.
+            </p>
+
+            <div class="category-page-search">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="calculatorSearch"
+                    placeholder="Search calculators..."
+                    autocomplete="off"
+                >
             </div>
 
-            <div class="category-hero-icon">🧮</div>
         </div>
 
-        <div class="category-page-search">
-            <span>⌕</span>
-            <input
-                type="search"
-                id="calculatorSearch"
-                placeholder="Search calculators..."
-                autocomplete="off"
-            >
-        </div>
     </div>
+
 </section>
+
+
 
 {{-- MAIN CONTENT --}}
 <section class="container category-page-section">

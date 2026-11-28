@@ -2008,3 +2008,161 @@ body.dark-mode .dropdown-menu a:hover {
         flex-direction: column;
     }
 }
+
+/* =====================================
+   CALCULATORS HERO BACKGROUND
+===================================== */
+
+.category-page-hero {
+    width: 100%;
+    min-height: 310px;
+
+    background-image:
+        url('/images/calculators-banner.png');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: #fff;
+    overflow: hidden;
+}
+
+.category-banner-content {
+    min-height: 310px;
+    padding-top: 20px;
+    padding-bottom: 25px;
+}
+
+.category-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 25px;
+    font-size: 12px;
+    color: #e0e8ff;
+}
+
+.category-breadcrumb a {
+    color: #fff;
+}
+
+.category-banner-text {
+    width: 55%;
+    max-width: 570px;
+}
+
+.category-hero-label {
+    display: inline-block;
+    padding: 7px 13px;
+    background: #ffc400;
+    color: #17213b;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.category-banner-text h1 {
+    margin: 12px 0;
+    font-size: clamp(30px, 4vw, 42px);
+    line-height: 1.15;
+    font-weight: 800;
+    color: #fff;
+}
+
+.category-banner-text p {
+    max-width: 520px;
+    margin-bottom: 18px;
+    color: #f0f4ff;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.category-page-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    max-width: 500px;
+    height: 46px;
+    padding: 5px 15px;
+
+    background: #fff;
+    border-radius: 30px;
+    color: #17213b;
+}
+
+.category-page-search span {
+    font-size: 23px;
+}
+
+.category-page-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #17213b;
+    font-size: 13px;
+}
+
+/* TABLET */
+
+@media(max-width: 768px) {
+    .category-page-hero,
+    .category-banner-content {
+        min-height: 300px;
+    }
+
+    .category-banner-text {
+        width: 60%;
+    }
+
+    .category-banner-text h1 {
+        font-size: 32px;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 550px) {
+    .category-page-hero {
+        min-height: 340px;
+        background-position: 68% center;
+        position: relative;
+    }
+
+    .category-page-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            90deg,
+            rgba(28, 20, 115, .94),
+            rgba(15, 45, 150, .75)
+        );
+    }
+
+    .category-banner-content {
+        min-height: 340px;
+        position: relative;
+        padding-top: 18px;
+    }
+
+    .category-breadcrumb {
+        margin-bottom: 25px;
+    }
+
+    .category-banner-text {
+        width: 100%;
+    }
+
+    .category-banner-text h1 {
+        font-size: 30px;
+    }
+
+    .category-banner-text p {
+        font-size: 13px;
+    }
+}
