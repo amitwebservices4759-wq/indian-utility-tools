@@ -54,43 +54,43 @@
             'name' => 'SIP Calculator',
             'icon' => '📈',
             'description' => 'Estimate the future value of regular monthly investments.',
-            'tag' => 'Coming Soon',
-            'url' => null
+            'tag' => '',
+            'url' => '/calculators/sip-calculator'
         ],
         [
             'name' => 'BMI Calculator',
             'icon' => '⚖️',
             'description' => 'Calculate Body Mass Index using height and weight.',
-            'tag' => 'Coming Soon',
-            'url' => null
+            'tag' => '',
+            'url' => '/calculators/bmi-calculator'
         ],
         [
             'name' => 'Income Tax Calculator',
             'icon' => '🧾',
             'description' => 'Estimate income tax using applicable tax slabs.',
-            'tag' => 'Coming Soon',
-            'url' => null
+            'tag' => '',
+            'url' => 'calculators/income-tax-calculator'
         ],
         [
             'name' => 'Simple Interest Calculator',
             'icon' => '➗',
             'description' => 'Calculate simple interest on a principal amount.',
-            'tag' => 'Coming Soon',
-            'url' => null
+            'tag' => '',
+            'url' => "/calculators/interest-calculator"
         ],
         [
             'name' => 'Compound Interest Calculator',
             'icon' => '📉',
             'description' => 'Calculate compound interest and maturity value.',
-            'tag' => 'Coming Soon',
-            'url' => null
+            'tag' => '',
+            'url' => "/calculators/interest-calculator"
         ],
         [
             'name' => 'Loan Eligibility Calculator',
             'icon' => '🏠',
             'description' => 'Estimate loan eligibility based on income and obligations.',
-            'tag' => 'Coming Soon',
-            'url' => null
+            'tag' => '',
+            'url' => "/calculators/loan-eligibility-calculator"
         ],
     ];
 @endphp
