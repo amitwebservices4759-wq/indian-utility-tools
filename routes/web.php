@@ -124,7 +124,46 @@ Route::get('/pdf-tools/unlock-pdf', [PdfToolController::class, 'unlockPdf'])
     ->name('pdf.unlock');
 
 Route::post('/pdf-tools/unlock-pdf', [PdfToolController::class, 'unlockPdfFile'])
-    ->name('pdf.unlock.process');    
+    ->name('pdf.unlock.process'); 
+    
+Route::get('/pdf-tools/add-watermark', [PdfToolController::class, 'addWatermark'])
+    ->name('pdf.watermark');
+
+Route::post('/pdf-tools/add-watermark', [PdfToolController::class, 'addWatermarkToPdf'])
+    ->name('pdf.watermark.process');
+    
+Route::get('/pdf-tools/add-page-numbers', [PdfToolController::class, 'addPageNumbers'])
+    ->name('pdf.page-numbers');
+
+Route::post('/pdf-tools/add-page-numbers', [PdfToolController::class, 'addPageNumbersToPdf'])
+    ->name('pdf.page-numbers.process');
+  
+Route::get('/pdf-tools/organize-pdf', [PdfToolController::class, 'organizePdf'])
+    ->name('pdf.organize');
+
+Route::post('/pdf-tools/organize-pdf', [PdfToolController::class, 'organizePdfFile'])
+    ->name('pdf.organize.process');
+    
+
+Route::get('/pdf-tools/extract-pdf-pages', [PdfToolController::class, 'extractPages'])
+    ->name('pdf.extract-pages');
+
+Route::post('/pdf-tools/extract-pdf-pages', [PdfToolController::class, 'extractPagesFile'])
+    ->name('pdf.extract-pages.process');
+
+
+Route::get('/pdf-tools/pdf-metadata', [PdfToolController::class, 'metadata'])
+    ->name('pdf.metadata');
+
+Route::post('/pdf-tools/pdf-metadata', [PdfToolController::class, 'viewMetadata'])
+    ->name('pdf.metadata.process');
+
+Route::get('/pdf-tools/repair-pdf', [PdfToolController::class, 'repairPdf'])
+    ->name('pdf.repair');
+
+Route::post('/pdf-tools/repair-pdf', [PdfToolController::class, 'repairPdfFile'])
+    ->name('pdf.repair.process');
+
 
 Route::get('/about', function () {
     return view('pages.about');

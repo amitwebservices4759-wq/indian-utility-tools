@@ -14,112 +14,112 @@
             'icon' => '📑',
             'description' => 'Combine multiple PDF files into one document.',
             'tag' => 'Popular',
-            'url' => null
+            'url' => route('pdf.merge')
         ],
         [
             'name' => 'Split PDF',
             'icon' => '✂️',
             'description' => 'Split a PDF into separate pages or smaller files.',
             'tag' => 'Popular',
-            'url' => null
+            'url' => route('pdf.split')
         ],
         [
             'name' => 'Compress PDF',
             'icon' => '🗜️',
             'description' => 'Reduce PDF file size for easier sharing and storage.',
             'tag' => 'Popular',
-            'url' => null
+            'url' => route('pdf.compress')
         ],
         [
             'name' => 'PDF to Word',
             'icon' => '📝',
             'description' => 'Convert PDF documents into editable Word files.',
             'tag' => 'Popular',
-            'url' => null
+            'url' => route('pdf.to-word')
         ],
         [
             'name' => 'Word to PDF',
             'icon' => '📄',
             'description' => 'Convert Word documents into PDF format.',
             'tag' => '',
-            'url' => null
+            'url' => route('pdf.word-to-pdf')
         ],
         [
             'name' => 'PDF to JPG',
             'icon' => '🖼️',
             'description' => 'Convert PDF pages into JPG images.',
             'tag' => '',
-            'url' => null
+            'url' => route('pdf.to-jpg')
         ],
         [
             'name' => 'JPG to PDF',
             'icon' => '🌄',
             'description' => 'Convert one or more images into a PDF document.',
             'tag' => '',
-            'url' => null
+            'url' => route('pdf.jpg-to-pdf')
         ],
         [
             'name' => 'Rotate PDF',
             'icon' => '🔄',
             'description' => 'Rotate PDF pages to the correct orientation.',
             'tag' => '',
-            'url' => null
+            'url' => route('pdf.rotate')
         ],
         [
             'name' => 'Protect PDF',
             'icon' => '🔒',
             'description' => 'Add password protection to a PDF document.',
             'tag' => '',
-            'url' => null
+            'url' => route('pdf.protect')
         ],
         [
             'name' => 'Unlock PDF',
             'icon' => '🔓',
             'description' => 'Remove PDF restrictions when you are authorised to do so.',
             'tag' => '',
-            'url' => null
+            'url' => route('pdf.unlock')
         ],
         [
             'name' => 'Add Watermark to PDF',
             'icon' => '💧',
-            'description' => 'Add text or image watermarks to PDF pages.',
+            'description' => 'Add text watermarks to PDF pages.',
             'tag' => '',
-            'url' => null
+            'url' => route('pdf.watermark')
         ],
         [
             'name' => 'Add Page Numbers',
             'icon' => '🔢',
             'description' => 'Insert page numbers into your PDF documents.',
             'tag' => '',
-            'url' => null
+            'url' => route('pdf.page-numbers')
         ],
         [
             'name' => 'Organize PDF',
             'icon' => '📚',
             'description' => 'Reorder, delete and organize PDF pages.',
             'tag' => '',
-            'url' => null
+            'url' => route('pdf.organize')
         ],
         [
             'name' => 'Extract PDF Pages',
             'icon' => '📃',
             'description' => 'Extract selected pages into a separate PDF.',
             'tag' => '',
-            'url' => null
+            'url' => route('pdf.extract-pages')
         ],
         [
             'name' => 'PDF Metadata Viewer',
             'icon' => '🔍',
             'description' => 'View document properties and PDF metadata.',
             'tag' => '',
-            'url' => null
+            'url' => route('pdf.metadata')
         ],
         [
             'name' => 'PDF Repair',
             'icon' => '🛠️',
             'description' => 'Try to recover content from damaged PDF documents.',
             'tag' => '',
-            'url' => null
+            'url' => route('pdf.repair')
         ],
     ];
 @endphp
@@ -184,15 +184,13 @@
 
         <div class="calculator-popular-grid">
             @foreach(collect($pdfTools)->where('tag', 'Popular') as $tool)
-                <div class="calculator-popular-card">
+                <a href="{{ $tool['url'] }}" class="calculator-popular-card">
 
                     <span>{{ $tool['icon'] }}</span>
                     <strong>{{ $tool['name'] }}</strong>
-                    <small>
-                        {{ $tool['url'] ? 'Open Tool →' : 'Coming Soon' }}
-                    </small>
+                    <small>Open Tool →</small>
 
-                </div>
+                </a>
             @endforeach
         </div>
     </div>
@@ -222,22 +220,14 @@
 
                         @if($tool['tag'] === 'Popular')
                             <span class="calculator-popular-tag">Popular</span>
-                        @elseif(!$tool['url'])
-                            <span class="calculator-coming-tag">Coming Soon</span>
                         @endif
                     </div>
 
                     <p>{{ $tool['description'] }}</p>
 
-                    @if($tool['url'])
-                        <a href="{{ url($tool['url']) }}">
-                            Open Tool →
-                        </a>
-                    @else
-                        <span class="calculator-unavailable">
-                            Coming Soon
-                        </span>
-                    @endif
+                    <a href="{{ $tool['url'] }}">
+                        Open Tool →
+                    </a>
 
                 </div>
             </article>
@@ -255,6 +245,6 @@
 
 @endsection
 
-@section('scripts')
+@push('scripts')
 <script src="{{ asset('js/pdf-tools-category.js') }}"></script>
-@endsection
+@endpush
