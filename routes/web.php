@@ -72,6 +72,60 @@ Route::get('/pdf-tools/merge-pdf', [PdfToolController::class, 'merge'])
 Route::post('/pdf-tools/merge-pdf', [PdfToolController::class, 'mergeFiles'])
     ->name('pdf.merge.process');
 
+Route::get('/pdf-tools/split-pdf', [PdfToolController::class, 'split'])
+    ->name('pdf.split');
+
+Route::post('/pdf-tools/split-pdf', [PdfToolController::class, 'splitFiles'])
+    ->name('pdf.split.process');
+
+Route::get('/pdf-tools/compress-pdf', [PdfToolController::class, 'compress'])
+    ->name('pdf.compress');
+
+Route::post('/pdf-tools/compress-pdf', [PdfToolController::class, 'compressFile'])
+    ->name('pdf.compress.process');    
+ 
+Route::get('/pdf-tools/pdf-to-word', [PdfToolController::class, 'pdfToWord'])
+    ->name('pdf.to-word');
+
+Route::post('/pdf-tools/pdf-to-word', [PdfToolController::class, 'convertToWord'])
+    ->name('pdf.to-word.process'); 
+    
+Route::get('/pdf-tools/word-to-pdf', [PdfToolController::class, 'wordToPdf'])
+    ->name('pdf.word-to-pdf');
+
+Route::post('/pdf-tools/word-to-pdf', [PdfToolController::class, 'convertWordToPdf'])
+    ->name('pdf.word-to-pdf.process');  
+    
+Route::get('/pdf-tools/pdf-to-jpg', [PdfToolController::class, 'pdfToJpg'])
+    ->name('pdf.to-jpg');
+
+Route::post('/pdf-tools/pdf-to-jpg', [PdfToolController::class, 'convertPdfToJpg'])
+    ->name('pdf.to-jpg.process');   
+    
+Route::get('/pdf-tools/jpg-to-pdf', [PdfToolController::class, 'jpgToPdf'])
+    ->name('pdf.jpg-to-pdf');
+
+Route::post('/pdf-tools/jpg-to-pdf', [PdfToolController::class, 'convertJpgToPdf'])
+    ->name('pdf.jpg-to-pdf.process'); 
+    
+Route::get('/pdf-tools/rotate-pdf', [PdfToolController::class, 'rotatePdf'])
+    ->name('pdf.rotate');
+
+Route::post('/pdf-tools/rotate-pdf', [PdfToolController::class, 'rotatePdfFile'])
+    ->name('pdf.rotate.process'); 
+    
+Route::get('/pdf-tools/protect-pdf', [PdfToolController::class, 'protectPdf'])
+    ->name('pdf.protect');
+
+Route::post('/pdf-tools/protect-pdf', [PdfToolController::class, 'protectPdfFile'])
+    ->name('pdf.protect.process');
+    
+Route::get('/pdf-tools/unlock-pdf', [PdfToolController::class, 'unlockPdf'])
+    ->name('pdf.unlock');
+
+Route::post('/pdf-tools/unlock-pdf', [PdfToolController::class, 'unlockPdfFile'])
+    ->name('pdf.unlock.process');    
+
 Route::get('/about', function () {
     return view('pages.about');
 })->name('about');
