@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CalculatorController;
 use App\Http\Controllers\PdfToolController;
+use App\Http\Controllers\ImageToolController;
 
 Route::get('/', function () {
     return view('pages.home');
@@ -164,6 +165,32 @@ Route::get('/pdf-tools/repair-pdf', [PdfToolController::class, 'repairPdf'])
 Route::post('/pdf-tools/repair-pdf', [PdfToolController::class, 'repairPdfFile'])
     ->name('pdf.repair.process');
 
+Route::view('/categories/image-tools', 'pages.categories.image-tools')
+    ->name('categories.image-tools');
+
+// IMAGE RESIZER
+Route::get('/image-resizer', [ImageToolController::class, 'resizeForm'])
+    ->name('image.resize');
+
+Route::post('/image-resizer', [ImageToolController::class, 'resize'])
+    ->name('image.resize.process');  
+    
+// IMAGE COMPRESSOR
+Route::get('/image-compressor', [ImageToolController::class, 'compressForm'])
+    ->name('image.compress');
+
+Route::post('/image-compressor', [ImageToolController::class, 'compress'])
+    ->name('image.compress.process');
+
+// IMAGE CONVERTER
+Route::get('/image-converter', [ImageToolController::class, 'convertForm'])
+    ->name('image.convert');
+
+Route::post('/image-converter', [ImageToolController::class, 'convert'])
+    ->name('image.convert.process');
+
+Route::get('/image-cropper', [ImageToolController::class, 'cropForm'])
+    ->name('image.crop');    
 
 Route::get('/about', function () {
     return view('pages.about');
