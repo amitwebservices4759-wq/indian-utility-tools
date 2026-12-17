@@ -3,7 +3,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Dompdf\Dompdf;
+use Dompdf\Options;
 use Illuminate\Validation\ValidationException;
 use Throwable;
 
@@ -704,5 +707,188 @@ class ImageToolController extends Controller
         }
     }
 
+    public function cropForm()
+    {
+        return view('pages.image-tools.crop');
+    }
+
+    public function imageToPdfForm()
+    {
+        return view('pages.image-tools.image-to-pdf');
+    }
+
+    public function convertImagesToPdf(Request $request)
+    {
+        
+        $validator = Validator::make($request->all(), [
+            'images' => ['required', 'array', 'min:1', 'max:15'],
+            'images.*' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
+            'page_size' => ['required', 'in:A4,A5,LETTER,LEGAL'],
+            'orientation' => ['required', 'in:portrait,landscape'],
+            'margin' => ['required', 'integer', 'min:0', 'max:30'],
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'message' => 'Please check your selected images and PDF settings.',
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        try {
+            $imagesHtml = '';
+
+            foreach ($request->file('images') as $file) {
+                $mime = $file->getMimeType();
+                $imageData = file_get_contents($file->getRealPath());
+
+                // Dompdf does not reliably support WebP.
+                // Convert WebP to JPEG using GD before embedding it.
+                if ($mime === 'image/webp') {
+                    if (!function_exists('imagecreatefromstring') ||
+                        !function_exists('imagejpeg')) {
+                        return response()->json([
+                            'message' => 'Your server needs PHP GD with WebP support to process WebP images. Please upload JPG or PNG images instead.',
+                        ], 422);
+                    }
+
+                    $source = @imagecreatefromstring($imageData);
+
+                    if (!$source) {
+                        return response()->json([
+                            'message' => 'Unable to process one of the WebP images.',
+                        ], 422);
+                    }
+
+                    $width = imagesx($source);
+                    $height = imagesy($source);
+
+                    $canvas = imagecreatetruecolor($width, $height);
+                    $white = imagecolorallocate($canvas, 255, 255, 255);
+
+                    imagefill($canvas, 0, 0, $white);
+                    imagecopy($canvas, $source, 0, 0, 0, 0, $width, $height);
+
+                    ob_start();
+                    imagejpeg($canvas, null, 92);
+                    $imageData = ob_get_clean();
+
+                    imagedestroy($source);
+                    imagedestroy($canvas);
+
+                    $mime = 'image/jpeg';
+                }
+
+                if (!in_array($mime, ['image/jpeg', 'image/png'], true)) {
+                    return response()->json([
+                        'message' => 'One of the uploaded images has an unsupported format.',
+                    ], 422);
+                }
+
+                $base64 = base64_encode($imageData);
+
+                $imagesHtml .= '
+                    <div class="image-page">
+                        <table>
+                            <tr>
+                                <td>
+                                    <img src="data:' . $mime . ';base64,' . $base64 . '">
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                ';
+            }
+
+            $pageSize = $request->input('page_size');
+            $orientation = $request->input('orientation');
+            $margin = (int) $request->input('margin');
+
+            $html = '
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <style>
+                        @page {
+                            size: ' . $pageSize . ' ' . $orientation . ';
+                            margin: ' . $margin . 'mm;
+                        }
+
+                        html, body {
+                            margin: 0;
+                            padding: 0;
+                        }
+
+                        .image-page {
+                            page-break-after: always;
+                        }
+
+                        .image-page:last-child {
+                            page-break-after: auto;
+                        }
+
+                        table {
+                            width: 100%;
+                            height: 100%;
+                            border-collapse: collapse;
+                        }
+
+                        td {
+                            width: 100%;
+                            height: 100%;
+                            text-align: center;
+                            vertical-align: middle;
+                        }
+
+                        img {
+                            max-width: 100%;
+                            max-height: 100%;
+                        }
+                    </style>
+                </head>
+                <body>
+                    ' . $imagesHtml . '
+                </body>
+                </html>
+            ';
+
+            $options = new Options();
+            $options->set('isRemoteEnabled', false);
+            $options->set('isHtml5ParserEnabled', true);
+            $options->set('defaultFont', 'DejaVu Sans');
+
+            $dompdf = new Dompdf($options);
+            $dompdf->loadHtml($html, 'UTF-8');
+            $dompdf->setPaper($pageSize, $orientation);
+            $dompdf->render();
+
+            $filename = 'images-' . Str::random(8) . '.pdf';
+
+            return response($dompdf->output(), 200, [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+                'Content-Length' => strlen($dompdf->output()),
+                'Cache-Control' => 'private, no-store, max-age=0',
+            ]);
+
+        } catch (\Throwable $e) {
+            report($e);
+
+            return response()->json([
+                'message' => 'Unable to create the PDF. Please try smaller images or fewer files.',
+            ], 500);
+        }
+    }
+
+    public function passportPhotoForm()
+    {
+        return view('pages.image-tools.passport-photo');
+    }
+
+    public function signatureMaker()
+    {
+        return view('pages.image-tools.signature-maker');
+    }
 
 }

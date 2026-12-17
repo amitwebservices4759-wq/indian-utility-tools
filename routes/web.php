@@ -190,7 +190,40 @@ Route::post('/image-converter', [ImageToolController::class, 'convert'])
     ->name('image.convert.process');
 
 Route::get('/image-cropper', [ImageToolController::class, 'cropForm'])
-    ->name('image.crop');    
+    ->name('image.crop');   
+    
+Route::view('/rotate-image', 'pages.image-tools.rotate')
+    ->name('image.rotate');
+    
+Route::view('/image-watermark', 'pages.image-tools.watermark')
+    ->name('image.watermark');
+    
+Route::get('/image-to-pdf', [ImageToolController::class, 'imageToPdfForm'])
+    ->name('image.to.pdf');
+
+Route::post('/image-to-pdf', [ImageToolController::class, 'convertImagesToPdf'])
+    ->name('image.to.pdf.convert');
+    
+Route::view('/image-filters', 'pages.image-tools.filters')
+    ->name('image.filters');
+    
+Route::view('/blur-image', 'pages.image-tools.blur')
+    ->name('image.blur');  
+    
+Route::view('/image-metadata-viewer', 'pages.image-tools.metadata')
+    ->name('image.metadata');
+    
+Route::view('/pixelate-image', 'pages.image-tools.pixelate')
+    ->name('image.pixelate'); 
+    
+Route::view('/image-collage-maker', 'pages.image-tools.collage')
+    ->name('image.collage'); 
+    
+Route::get('/passport-photo-maker', [ImageToolController::class, 'passportPhotoForm'])
+    ->name('image.passport');    
+
+Route::get('/signature-maker', [ImageToolController::class, 'signatureMaker'])
+    ->name('image.signature');    
 
 Route::get('/about', function () {
     return view('pages.about');

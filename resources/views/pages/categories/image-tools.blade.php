@@ -11,87 +11,115 @@
     $imageTools = [
         [
             'name' => 'Image Resizer',
+            'route' => 'image.resize',
             'icon' => '📐',
             'description' => 'Resize images by custom width, height or percentage.',
             'tag' => 'Popular',
-            'status' => 'Coming Soon'
+            'status' => 'Open tool'
         ],
         [
             'name' => 'Image Compressor',
+            'route' => 'image.compress',
             'icon' => '🗜️',
             'description' => 'Reduce image file size while maintaining quality.',
             'tag' => 'Popular',
-            'status' => 'Coming Soon'
+            'status' => 'Open tool'
         ],
         [
             'name' => 'Image Converter',
+            'route' => 'image.convert',
             'icon' => '🔄',
             'description' => 'Convert JPG, PNG and WebP image formats.',
             'tag' => 'Popular',
-            'status' => 'Coming Soon'
+            'status' => 'Open tool'
         ],
         [
             'name' => 'Image Cropper',
+            'route' => 'image.crop',
             'icon' => '✂️',
             'description' => 'Crop images using custom dimensions and aspect ratios.',
             'tag' => 'Popular',
-            'status' => 'Coming Soon'
+            'status' => 'Open tool'
         ],
         [
             'name' => 'Rotate Image',
+            'route' => 'image.rotate',
             'icon' => '🔃',
             'description' => 'Rotate and flip images in different directions.',
             'tag' => '',
-            'status' => 'Coming Soon'
+            'status' => 'Open tool'
         ],
         [
             'name' => 'Image Watermark',
+            'route' => 'image.watermark',
             'icon' => '💧',
             'description' => 'Add text or logo watermarks to your images.',
             'tag' => '',
-            'status' => 'Coming Soon'
+            'status' => 'Open tool'
         ],
         [
             'name' => 'Image to PDF',
+            'route' => 'image.to.pdf',
             'icon' => '📄',
             'description' => 'Convert multiple images into a single PDF document.',
             'tag' => '',
-            'status' => 'Coming Soon'
+            'status' => 'Open tool'
         ],
         [
             'name' => 'Image Filters',
+            'route' => 'image.filters',
             'icon' => '🎨',
             'description' => 'Apply grayscale, sepia, brightness and contrast effects.',
             'tag' => '',
-            'status' => 'Coming Soon'
+            'status' => 'Open tool'
         ],
         [
             'name' => 'Blur Image',
+            'route' => 'image.blur',
             'icon' => '🌫️',
             'description' => 'Apply blur effects to your images.',
             'tag' => '',
-            'status' => 'Coming Soon'
+            'status' => 'Open tool'
         ],
         [
             'name' => 'Image Metadata Viewer',
+            'route' => 'image.metadata',
             'icon' => '🔍',
             'description' => 'View image dimensions, format, file size and metadata.',
             'tag' => '',
-            'status' => 'Coming Soon'
+            'status' => 'Open tool'
         ],
         [
             'name' => 'Pixelate Image',
+            'route' => 'image.pixelate',
             'icon' => '🟪',
             'description' => 'Create pixelated and mosaic effects.',
             'tag' => '',
-            'status' => 'Coming Soon'
+            'status' => 'Open tool'
         ],
         [
             'name' => 'Image Collage Maker',
+            'route' => 'image.collage',
             'icon' => '🖼️',
             'description' => 'Combine multiple images into a beautiful collage.',
             'tag' => '',
-            'status' => 'Coming Soon'
+            'status' => 'Open tool'
+        ],
+        [
+            'name' => 'Passport Photo Maker',
+            'route' => 'image.passport',
+            'icon' => 'ðŸ“·',
+            'description' => 'Create passport photos with custom sizes, backgrounds and text.',
+            'tag' => 'Popular',
+            'status' => 'Open tool'
+        ],
+        [
+            'name' => 'Signature Maker',
+            'route' => 'image.signature',
+            'icon' => 'âœï¸',
+            'description' => 'Create a digital signature from a drawing or uploaded image.',
+            'tag' => '',
+            'status' => 'Open tool'
         ],
     ];
 @endphp
@@ -158,15 +186,15 @@
 
             @foreach(collect($imageTools)->where('tag', 'Popular') as $tool)
 
-                <div class="calculator-popular-card coming-soon-card">
+                <a href="{{ route($tool['route']) }}" class="calculator-popular-card">
 
                     <span>{{ $tool['icon'] }}</span>
 
                     <strong>{{ $tool['name'] }}</strong>
 
-                    <small>Coming Soon</small>
+                    <small>Open tool →</small>
 
-                </div>
+                </a>
 
             @endforeach
 
@@ -183,7 +211,7 @@
 
         @foreach($imageTools as $tool)
 
-            <article
+            <a href="{{ route($tool['route']) }}"
                 class="category-calculator-card"
                 data-name="{{ strtolower($tool['name']) }}"
                 data-description="{{ strtolower($tool['description']) }}">
@@ -214,7 +242,7 @@
 
                 </div>
 
-            </article>
+            </a>
 
         @endforeach
 
