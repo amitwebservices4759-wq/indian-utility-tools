@@ -232,6 +232,11 @@ Route::get('/signature-maker', [ImageToolController::class, 'signatureMaker'])
 Route::view('/json-formatter', 'pages.developer-tools.json-formatter')
     ->name('developer.json-formatter');    
 
+Route::view(
+    '/html-encoder-decoder',
+    'pages.developer-tools.html-encoder-decoder'
+)->name('developer.html-encoder-decoder');    
+
 Route::get('/about', function () {
     return view('pages.about');
 })->name('about');
