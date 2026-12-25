@@ -10894,3 +10894,556 @@ div#convertSelectedInfo img {
         padding: 15px;
     }
 }
+
+.developer-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.developer-tool-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 7px rgba(30, 60, 110, .05);
+}
+
+.developer-tool-card[hidden] {
+    display: none;
+}
+
+.developer-tool-card-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.developer-tool-card-heading > span {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border-radius: 10px;
+    background: #eef5ff;
+    color: #175cd3;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.developer-tool-card-heading h4 {
+    margin: 0 0 4px;
+    color: #17213b;
+    font-size: 16px;
+}
+
+.developer-tool-card-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.developer-tool-card > label {
+    display: block;
+    margin: 12px 0 6px;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.developer-tool-card textarea {
+    display: block;
+    width: 100%;
+    min-height: 120px;
+    padding: 11px 12px;
+    resize: vertical;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    background: #fbfcfe;
+    color: #101828;
+    font: 13px/1.5 Consolas, 'Courier New', monospace;
+}
+
+.developer-tool-card textarea:focus {
+    outline: 2px solid #b2ccff;
+    border-color: #528bff;
+}
+
+.developer-tool-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.developer-tool-status {
+    min-height: 18px;
+    margin: 8px 0 0;
+    color: #067647;
+    font-size: 12px;
+}
+
+.developer-tool-status.is-error {
+    color: #b42318;
+}
+
+@media (max-width: 760px) {
+    .developer-tools-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Developer Tools Category */
+
+.developer-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 24px;
+}
+
+.developer-category-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 225px;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #e5edf3;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #183247;
+    transition: all .25s ease;
+}
+
+.developer-category-card:hover {
+    border-color: #0584C5;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(4, 88, 143, .10);
+}
+
+.developer-category-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 18px;
+    background: #eaf5fb;
+    color: #04588F;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.developer-category-content h3 {
+    margin: 0 0 9px;
+    color: #183247;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.developer-category-content p {
+    margin: 0;
+    color: #687987;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.developer-category-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 20px;
+    color: #04588F;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.developer-category-link span {
+    color: #DF6107;
+    font-size: 19px;
+}
+
+@media (max-width: 992px) {
+    .developer-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .developer-category-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .developer-category-card {
+        min-height: 195px;
+        padding: 20px;
+    }
+}
+.developer-tools-hero {
+    background-image: url('/images/developer-tools-banner.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 340px;
+}
+
+
+/* JSON Formatter Page */
+
+/* .dev-tool-hero {
+    background: linear-gradient(120deg, #04588F, #0584C5);
+    padding: 45px 0 55px;
+    color: #fff;
+} */
+
+.dev-tool-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+    font-size: 13px;
+}
+
+.dev-tool-breadcrumb a {
+    text-decoration: none;
+}
+
+.dev-tool-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #d7f2ff;
+}
+
+.dev-tool-hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(28px, 4vw, 40px);
+   /*  color: #fff; */
+}
+
+.dev-tool-hero p {
+    max-width: 650px;
+    margin: 0;
+   /*  color: rgba(255,255,255,.9); */
+    line-height: 1.7;
+}
+
+.dev-tool-container {
+    padding-top: 32px;
+    padding-bottom: 60px;
+}
+
+.dev-tool-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 18px 22px;
+    background: #f5faff;
+    border: 1px solid #e1edf5;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.dev-tool-info > div {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.dev-tool-info-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    background: #e0f1fb;
+    color: #04588F;
+    border-radius: 10px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.dev-tool-info strong,
+.dev-tool-info small {
+    display: block;
+}
+
+.dev-tool-info small {
+    margin-top: 4px;
+    color: #6b7b89;
+}
+
+.dev-tool-local {
+    color: #16834c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.json-editor-card {
+    background: #fff;
+    border: 1px solid #e3eaf0;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 5px 25px rgba(20,50,70,.04);
+}
+
+.json-editor-header,
+.json-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.json-editor-header {
+    margin-bottom: 22px;
+}
+
+.json-editor-header h2 {
+    margin: 0 0 6px;
+    font-size: 21px;
+    color: #183247;
+}
+
+.json-editor-header p {
+    margin: 0;
+    color: #72808c;
+    font-size: 14px;
+}
+
+.json-light-btn,
+.json-copy-btn {
+    border: 1px solid #dce6ed;
+    background: #f7fafc;
+    color: #04588F;
+    padding: 9px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.json-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.json-panel {
+    border: 1px solid #dce5ec;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.json-panel-heading {
+    padding: 13px 16px;
+    background: #f5f8fa;
+    border-bottom: 1px solid #e3eaf0;
+    color: #344b5e;
+    font-size: 14px;
+}
+
+.json-panel-heading > span,
+.json-output-actions > span {
+    color: #82909c;
+    font-size: 12px;
+}
+
+.json-output-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.json-textarea {
+    display: block;
+    width: 100%;
+    min-height: 260px;
+    resize: vertical;
+    padding: 18px;
+    border: 0;
+    outline: none;
+    background: #fbfdff;
+    color: #183247;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    tab-size: 2;
+}
+
+.json-textarea:focus {
+    box-shadow: inset 0 0 0 2px rgba(5,132,197,.15);
+}
+
+.json-output-panel .json-textarea {
+    background: #f9fbfd;
+}
+
+.json-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.json-indent-control {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.json-indent-control label {
+    font-size: 13px;
+    color: #536675;
+    font-weight: 600;
+}
+
+.json-indent-control select {
+    min-width: 130px;
+    padding: 10px;
+    border: 1px solid #dce5ec;
+    border-radius: 7px;
+    background: #fff;
+}
+
+.json-action-buttons {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.json-action-buttons button {
+    padding: 11px 16px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.json-primary-btn {
+    background: #04588F;
+    color: #fff;
+}
+
+.json-primary-btn:hover {
+    background: #03466f;
+}
+
+.json-secondary-btn {
+    background: #eaf5fb;
+    border-color: #d5eaf6 !important;
+    color: #04588F;
+}
+
+.json-clear-btn {
+    background: #fff3ed;
+    border-color: #ffdfcf !important;
+    color: #c65316;
+}
+
+.json-status {
+    padding: 13px 16px;
+    border-radius: 8px;
+    background: #f1f5f8;
+    color: #536675;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.json-status.success {
+    background: #eaf8f0;
+    color: #147844;
+}
+
+.json-status.error {
+    background: #fff0ef;
+    color: #c0392b;
+}
+
+.json-status.info {
+    background: #eaf5fb;
+    color: #04588F;
+}
+
+.json-copy-btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.json-about-section {
+    margin-top: 45px;
+    color: #536675;
+    line-height: 1.8;
+}
+
+.json-about-section h2 {
+    margin: 28px 0 10px;
+    color: #183247;
+    font-size: 21px;
+}
+
+.json-about-section li {
+    margin-bottom: 8px;
+}
+
+.dev-tool-back {
+    margin-top: 35px;
+}
+
+.dev-tool-back a {
+    color: #04588F;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media(max-width: 600px) {
+    .dev-tool-hero {
+        padding: 30px 0 40px;
+    }
+
+    .dev-tool-container {
+        padding-top: 20px;
+    }
+
+    .json-editor-card {
+        padding: 15px;
+    }
+
+    .json-actions {
+        align-items: stretch;
+    }
+
+    .json-indent-control,
+    .json-indent-control select {
+        width: 100%;
+    }
+
+    .json-action-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    .json-action-buttons button {
+        padding: 11px 8px;
+    }
+
+    .json-textarea {
+        min-height: 220px;
+        font-size: 12px;
+    }
+}

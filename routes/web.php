@@ -24,6 +24,9 @@ Route::view('/categories/calculators', 'pages.categories.calculators')
 Route::view('/categories/pdf-tools', 'pages.categories.pdf-tools')
     ->name('categories.pdf-tools');    
 
+Route::view('/categories/developer-tools', 'pages.categories.developer-tools')
+    ->name('categories.developer-tools');
+
 // Calculator directory alias
 Route::get('/calculators', function () {
     return redirect()->route('categories.calculators');
@@ -223,7 +226,11 @@ Route::get('/passport-photo-maker', [ImageToolController::class, 'passportPhotoF
     ->name('image.passport');    
 
 Route::get('/signature-maker', [ImageToolController::class, 'signatureMaker'])
-    ->name('image.signature');    
+    ->name('image.signature'); 
+    
+    
+Route::view('/json-formatter', 'pages.developer-tools.json-formatter')
+    ->name('developer.json-formatter');    
 
 Route::get('/about', function () {
     return view('pages.about');
