@@ -237,6 +237,19 @@ Route::view(
     'pages.developer-tools.html-encoder-decoder'
 )->name('developer.html-encoder-decoder');    
 
+Route::view('/css-minifier', 'pages.developer-tools.css-minifier')
+    ->name('developer.css-minifier');
+
+Route::view(
+    '/javascript-minifier',
+    'pages.developer-tools.javascript-minifier'
+)->name('developer.javascript-minifier');
+
+Route::view(
+    '/javascript-beautifier',
+    'pages.developer-tools.javascript-beautifier'
+)->name('developer.javascript-beautifier');
+
 Route::get('/about', function () {
     return view('pages.about');
 })->name('about');
